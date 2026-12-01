@@ -41,3 +41,26 @@ Use typed operations, explicit state ownership, bounded queues and replaceable I
 
 Layout: `src/` domain/adapters, `tests/` fixtures, `formal/` models, `bench/` workloads, `docs/` evidence. See [spec](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+**Components:** Mailbox state owner, message index, sync adapter, composer. Explicit ownership, typed interfaces and bounded queues.
+
+### Algorithm and implementation order
+Start with synthetic RFC message fixtures and local folders; maintain stable IDs and sync cursor, idempotent upserts; use maintained protocol adapters later with test server.
+
+### Executable acceptance workload
+Import messages, search and move folders, replay duplicate sync, restart; verify attachment limits and no cross-account access.
+
+### Formal obligations
+Folder membership consistency, idempotent synchronization, account isolation. Document bounds, assumptions and counterexamples.
+
+### Benchmark
+Indexing speed, search p99 and memory. Pin source/compiler SHAs, workload and executed runner; measure allocations and peak memory.
+
+### Delivery gates
+1. Deterministic Atto fixture and negative tests.
+2. Actual guest integration and bounded-resource/failure tests.
+3. Formal checks and applicable backend parity; report unsupported and NOT_EXECUTED explicitly. AOT and zero-guest-GC require measured evidence.
+<!-- /atto-poc-implementation-v2 -->
